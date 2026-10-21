@@ -8,5 +8,10 @@
   "awaySummaryEnabled": false,
   "theme": "auto",
   "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": false
+  "agentPushNotifEnabled": false,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 600000
+    }
+  }
 }

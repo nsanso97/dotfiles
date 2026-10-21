@@ -40,18 +40,7 @@ return {
     opts = {
       image = { enabled = true },
       picker = {
-        layouts = {
-          sidebar = {
-            layout = {
-              position = "right",
-            },
-          },
-        },
         sources = {
-          explorer = {
-            hidden = true,
-            ignored = true,
-          },
           files = {
             hidden = true,
             ignored = true,
