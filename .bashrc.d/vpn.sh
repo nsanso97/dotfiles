@@ -1,5 +1,6 @@
 # vpn up [traffic [CC]|torrent [CC]|streaming SERVICE [CC]] | vpn down | vpn update
 # vpn autostart on [up args] | vpn autostart off
+# no up args: reuse last config (resolved country/server)
 
 _VPN_SRC=$(realpath "${BASH_SOURCE[0]}")
 _VPN_UNIT=/etc/systemd/system/vpn-autostart.service
@@ -30,21 +31,27 @@ vpn() {
     case "$1" in
     up)
         local arg=${2:-traffic} args
-        case "$arg" in
-        traffic|torrent)
-            local cc=${3^^}
-            [[ -z $cc ]] && cc=$(shuf -n1 "$_VPN_CACHE/$arg.txt")
-            grep -qx "$cc" "$_VPN_CACHE/$arg.txt" || { echo "vpn: unknown $arg country: $3" >&2; return 1; }
-            args=(--"$arg" --country-code "$cc") ;;
-        streaming)
-            local name cc
-            IFS=$'\t' read -r cc name < <(awk -F'\t' -v s="$3" -v c="${4^^}" \
-                '$1 == s && (c == "" || $2 == c) {print $2 "\t" $3}' "$_VPN_CACHE/streaming.tsv" | shuf -n1)
-            [[ -z $name ]] && { echo "vpn: unknown service/country: $3 $4" >&2; return 1; }
-            args=(--streaming "$name" --country-code "$cc") ;;
-        *)
-            echo "vpn: up expects traffic|torrent|streaming" >&2; return 1 ;;
-        esac
+        if [[ -z $2 && -s $_VPN_CACHE/last ]]; then
+            mapfile -t args < "$_VPN_CACHE/last"
+            echo "vpn: reusing ${args[*]}"
+        else
+            case "$arg" in
+            traffic|torrent)
+                local cc=${3^^}
+                [[ -z $cc ]] && cc=$(shuf -n1 "$_VPN_CACHE/$arg.txt")
+                grep -qx "$cc" "$_VPN_CACHE/$arg.txt" || { echo "vpn: unknown $arg country: $3" >&2; return 1; }
+                args=(--"$arg" --country-code "$cc") ;;
+            streaming)
+                local name cc
+                IFS=$'\t' read -r cc name < <(awk -F'\t' -v s="$3" -v c="${4^^}" \
+                    '$1 == s && (c == "" || $2 == c) {print $2 "\t" $3}' "$_VPN_CACHE/streaming.tsv" | shuf -n1)
+                [[ -z $name ]] && { echo "vpn: unknown service/country: $3 $4" >&2; return 1; }
+                args=(--streaming "$name" --country-code "$cc") ;;
+            *)
+                echo "vpn: up expects traffic|torrent|streaming" >&2; return 1 ;;
+            esac
+            printf '%s\n' "${args[@]}" > "$_VPN_CACHE/last"
+        fi
         sudo cyberghostvpn --stop
         sudo cyberghostvpn "${args[@]}" --wireguard --connect
         ;;
@@ -66,7 +73,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-Environment=HOME=$HOME SUDO_USER=$USER
+Environment=HOME=$HOME SUDO_USER=$USER XDG_CACHE_HOME=$(dirname "$_VPN_CACHE")
 ExecStart=/bin/bash -c 'source $_VPN_SRC; vpn up ${*:3}'
 ExecStop=/usr/bin/cyberghostvpn --stop
 
