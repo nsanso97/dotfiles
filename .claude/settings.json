@@ -1,17 +1,33 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
   "model": "opus",
+  "enableArtifact": false,
+  "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "effortLevel": "medium",
-  "awaySummaryEnabled": false,
-  "theme": "auto",
-  "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": false,
   "modelSettings": {
     "claude-opus-5-5": {
       "autoCompactWindow": 600000
     }
-  }
+  },
+  "awaySummaryEnabled": false,
+  "timeFormat": "24-hour",
+  "theme": "auto",
+  "preferredNotifChannel": "auto",
+  "switchModelsOnFlag": false,
+  "autoContinueAtUsageLimit": true,
+  "autoScrollEnabled": false,
+  "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": false,
+  "agentPushNotifEnabled": false
 }
