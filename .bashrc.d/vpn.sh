@@ -27,6 +27,8 @@ _vpn_update() {
 }
 
 vpn() {
+    # already root (systemd): skip sudo, it would reset HOME/SUDO_USER
+    local sudo=sudo; ((EUID)) || sudo=
     [[ -f $_VPN_CACHE/streaming.tsv ]] || _vpn_update
     case "$1" in
     up)
@@ -52,8 +54,8 @@ vpn() {
             esac
             printf '%s\n' "${args[@]}" > "$_VPN_CACHE/last"
         fi
-        sudo cyberghostvpn --stop
-        sudo cyberghostvpn "${args[@]}" --wireguard --connect
+        $sudo cyberghostvpn --stop
+        $sudo cyberghostvpn "${args[@]}" --wireguard --connect
         ;;
     down)
         sudo cyberghostvpn --stop
@@ -73,9 +75,11 @@ After=network-online.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+Restart=on-failure
+RestartSec=15
 Environment=HOME=$HOME SUDO_USER=$USER XDG_CACHE_HOME=$(dirname "$_VPN_CACHE")
 ExecStart=/bin/bash -c 'source $_VPN_SRC; vpn up ${*:3}'
-ExecStop=/usr/bin/cyberghostvpn --stop
+ExecStop=$(command -v cyberghostvpn) --stop
 
 [Install]
 WantedBy=multi-user.target
