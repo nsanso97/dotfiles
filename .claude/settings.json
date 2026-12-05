@@ -17,7 +17,7 @@
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {
-      "autoCompactWindow": 600000
+      "autoCompactWindow": "auto"
     }
   },
   "awaySummaryEnabled": false,
@@ -26,7 +26,7 @@
   "preferredNotifChannel": "auto",
   "switchModelsOnFlag": false,
   "autoContinueAtUsageLimit": true,
-  "autoScrollEnabled": false,
+  "autoScrollEnabled": true,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": false

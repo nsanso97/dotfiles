@@ -6,6 +6,15 @@
     },
     {
       "class": "io.github.bugaevc.wl-clipboard"
+    },
+    {
+      "class": "steam_app_|\\.exe$"
+    },
+    {
+      "class": "autoclickgui"
+    },
+    {
+      "class": "Slay the Spire"
     }
   ],
   "skiptaskbarhidden": [],
