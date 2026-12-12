@@ -1,17 +1,9 @@
--- Neo-tree replaces the snacks explorer (extra enabled in lazyvim.json).
--- No follow-current-file; <leader>e focuses the tree (opening it if needed).
-local function focus(dir)
-  return function()
-    require("neo-tree.command").execute({ action = "focus", dir = dir() })
-  end
-end
-
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     keys = {
-      { "<leader>e", focus(LazyVim.root), desc = "Focus Explorer (Root Dir)" },
-      { "<leader>E", focus(vim.uv.cwd), desc = "Focus Explorer (cwd)" },
+      { "<leader>e", ":Neotree reveal<CR>", desc = "Focus Explorer" },
+      { "<leader>E", ":Neotree close<CR>", desc = "Close Explorer" },
     },
     opts = {
       window = { position = "right" },
