@@ -58,4 +58,21 @@ return {
     "saghen/blink.cmp",
     opts = { keymap = { preset = "super-tab" } },
   },
+  {
+    "nvim-mini/mini.align",
+    version = false, -- Follows LazyVim's convention of using the latest main branch
+    keys = {
+      { "ga", mode = { "n", "x" }, desc = "Align" },
+      { "gA", mode = { "n", "x" }, desc = "Align with preview" },
+    },
+    opts = {},
+  },
+  {
+    "stevearc/oil.nvim",
+    cmd = "Oil", -- loads only when you run :Oil
+    opts = {
+      default_file_explorer = false,
+      view_options = { show_hidden = true },
+    },
+  },
 }
