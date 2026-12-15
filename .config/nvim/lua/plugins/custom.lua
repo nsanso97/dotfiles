@@ -40,6 +40,7 @@ return {
     "folke/snacks.nvim",
     opts = {
       image = { enabled = true },
+      zen = { toggles = { dim = false } },
       picker = {
         sources = {
           files = {

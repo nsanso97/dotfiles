@@ -44,3 +44,28 @@ local function toggle_opacity()
 end
 
 vim.keymap.set("n", "<leader>uo", toggle_opacity, { desc = "Toggle background opacity" })
+
+-- 5. Toggle clangd's inactive #ifdef dimming
+local inactive_dim = true
+local function apply_inactive_dim()
+  for _, ft in ipairs({ "c", "cpp" }) do
+    vim.api.nvim_set_hl(0, "@lsp.type.comment." .. ft, inactive_dim and { link = "@lsp.type.comment" } or {})
+  end
+end
+
+-- Colorscheme reloads reset highlights
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("inactive_dim", { clear = true }),
+  callback = apply_inactive_dim,
+})
+
+Snacks.toggle({
+  name = "Inactive #ifdef Dimming",
+  get = function()
+    return inactive_dim
+  end,
+  set = function(state)
+    inactive_dim = state
+    apply_inactive_dim()
+  end,
+}):map("<leader>uD")
