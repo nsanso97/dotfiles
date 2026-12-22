@@ -70,10 +70,13 @@ return {
   },
   {
     "stevearc/oil.nvim",
-    cmd = "Oil", -- loads only when you run :Oil
+    lazy = false, -- needed to hijack `nvim .`
     opts = {
-      default_file_explorer = false,
+      default_file_explorer = true,
       view_options = { show_hidden = true },
     },
+    keys = {
+      { "-", ":Oil<CR>", desc = "Oil" },
+    }
   },
 }

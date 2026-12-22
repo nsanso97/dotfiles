@@ -18,6 +18,12 @@
     },
     {
       "class": "Noita Multiverse"
+    },
+    {
+      "class": "Terraria.bin.x86_64"
+    },
+    {
+      "class": "gamescope"
     }
   ],
   "skiptaskbarhidden": [],
